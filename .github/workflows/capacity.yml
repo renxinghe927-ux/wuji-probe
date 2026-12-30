@@ -1,26 +1,12 @@
-name: capacity
+name: p26
 on:
   workflow_dispatch:
 jobs:
-  m15:
-    runs-on: macos-15
-    steps:
-      - run: |
-          sw_vers
-          uname -m
-          echo "--- applications"
-          ls /Applications
-          echo "--- xcodes"
-          ls -d /Applications/Xcode*.app || true
-          echo "--- default"
-          xcodebuild -version || true
-          echo "--- 26.6"
-          DEVELOPER_DIR=/Applications/Xcode_26.6.app xcodebuild -version || echo NO_XCODE_26_6
-          echo "--- dtc/ipsw/mtools"
-          which dtc ipsw mtools nasm || true
-  m26:
+  a:
     runs-on: macos-26
     steps:
-      - run: |
-          sw_vers
-          uname -m
+      - run: sw_vers && uname -m && ls /Applications | grep Xcode_26 && xcodebuild -version
+  b:
+    runs-on: macos-latest
+    steps:
+      - run: sw_vers && uname -m
